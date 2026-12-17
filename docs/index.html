@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableSnap — One-Click Web Table &amp; List to CSV, Markdown, JSON</title>
+  <meta name="description" content="Extract any HTML table or repeating product list into clean CSV, Markdown, or JSON in one click. 100% local browser extension — zero tracking, zero servers, no subscription." />
+  <meta property="og:title" content="TableSnap — One-Click Web Table &amp; List to CSV, Markdown, JSON" />
+  <meta property="og:description" content="100% local browser extension that turns messy web tables and repeating product lists into clean CSV, Markdown, or JSON in 1 click. Free on Edge &amp; Chrome." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zhangyongqiang0315-hub.github.io/tablesnap/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TableSnap — Web Table &amp; List Extractor" />
+  <meta name="twitter:description" content="Turn any web table or product list into clean CSV, Markdown, or JSON in 1 click. 100% local, zero servers." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 44px 20px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 44px; }
+    .pill-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 650px; margin: 0 auto 26px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: transparent; color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.3); }
+    .compat-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .demo-box h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .demo-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: #0f172a; }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .product-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .product-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .product-price { color: #34d399; font-weight: 700; margin-bottom: 6px; }
+    .product-desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 8px; }
+    .product-card a { color: #60a5fa; font-size: 0.85rem; text-decoration: none; }
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 36px; }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="pill-badge">Live on Microsoft Edge Add-ons &bull; 100% Local &amp; Private</span>
+      <h1>TableSnap</h1>
+      <p class="lead">
+        Extract any HTML table or repeating product list into clean CSV, Markdown, or JSON in one click.
+        100% local in your browser — zero tracking, zero servers, no monthly subscription.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/jjacjihohndanjpmflokonfkhpielhda" target="_blank" rel="noopener">
+          Install Free Extension
+        </a>
+        <a class="btn btn-secondary" href="https://zhangyongqiang.gumroad.com/l/mjetgw" target="_blank" rel="noopener">
+          Get Pro License ($9.99 Lifetime)
+        </a>
+        <a class="btn btn-ghost" href="#demo">
+          Try Live Demo &darr;
+        </a>
+      </div>
+      <p class="compat-note">
+        Works in Microsoft Edge, Google Chrome, Brave &amp; Arc — click "Get" on Edge Add-ons for 1-click install.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>1-Click CSV &amp; Markdown</h3>
+        <p>Toggle the exact columns you need, copy clean Markdown tables for Notion/GitHub, or download Excel-ready UTF-8 BOM CSV files.</p>
+      </div>
+      <div class="card">
+        <h3>Smart List Detection (Pro)</h3>
+        <p>Not every site uses &lt;table&gt; tags. TableSnap Pro automatically detects repeating product cards, directory listings, and search results.</p>
+      </div>
+      <div class="card">
+        <h3>100% Local &amp; Private</h3>
+        <p>Your extracted data never leaves your browser. Zero cloud accounts, zero telemetry — only license verification talks to Gumroad.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="demo-box">
+      <h2>1. Live HTML Table Demo (Free Tier)</h2>
+      <p class="demo-sub">Install TableSnap and click the toolbar icon on this page to filter columns, copy Markdown, or export CSV.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Price</th>
+            <th>Billing</th>
+            <th>Key Features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>TableSnap Free</td>
+            <td>$0</td>
+            <td>Forever</td>
+            <td>HTML Table to CSV &amp; Markdown + Column Filter</td>
+          </tr>
+          <tr>
+            <td>TableSnap Pro</td>
+            <td>$9.99</td>
+            <td>One-Time</td>
+            <td>Smart Lists, JSON, Batch Export, Clean Numbers</td>
+          </tr>
+          <tr>
+            <td>Typical Cloud Scrapers</td>
+            <td>$19–$39</td>
+            <td>Monthly</td>
+            <td>Requires account, cloud credits &amp; recurring fees</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="demo-box">
+      <h2>2. Live Repeating Product Cards Demo (Pro Smart List)</h2>
+      <p class="demo-sub">No &lt;table&gt; tag below — TableSnap Pro detects these repeating cards automatically as a 4-column structured dataset.</p>
+      <div class="product-list">
+        <div class="product-card">
+          <h3>Mechanical Keyboard K8</h3>
+          <div class="product-price">$89.00</div>
+          <p class="product-desc">Wireless hot-swappable tactile switches · Aluminum frame</p>
+          <a href="#demo">View item specs</a>
+        </div>
+        <div class="product-card">
+          <h3>4K Ultrawide Monitor 34"</h3>
+          <div class="product-price">$429.00</div>
+          <p class="product-desc">IPS 144Hz USB-C 90W power delivery · Ergonomic stand</p>
+          <a href="#demo">View item specs</a>
+        </div>
+        <div class="product-card">
+          <h3>Ergonomic Vertical Mouse</h3>
+          <div class="product-price">$54.50</div>
+          <p class="product-desc">Silent clicks · Multi-device Bluetooth &amp; 2.4GHz receiver</p>
+          <a href="#demo">View item specs</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        TableSnap &bull;
+        <a href="https://microsoftedge.microsoft.com/addons/detail/jjacjihohndanjpmflokonfkhpielhda" target="_blank" rel="noopener">Edge Add-ons Store</a> &bull;
+        <a href="https://zhangyongqiang.gumroad.com/l/mjetgw" target="_blank" rel="noopener">Pro Lifetime License</a> &bull;
+        <a href="privacy.html">Privacy Policy</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
